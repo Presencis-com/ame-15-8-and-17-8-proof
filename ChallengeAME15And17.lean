@@ -55,9 +55,7 @@ def combineFirst {n d : ℕ} (m : ℕ) (hm : m ≤ n)
     if hi : i.1 < m then
       x ⟨i.1, hi⟩
     else
-      y ⟨i.1 - m, by
-        have him : m ≤ i.1 := Nat.le_of_not_gt hi
-        omega⟩
+      y ⟨i.1 - m, Nat.sub_lt_sub_right (Nat.le_of_not_gt hi) i.2⟩
 
 /-- The embedding of the first $m$ indices into $\mathrm{Fin}\, n$. -/
 def leftIndex {m n : ℕ} (hm : m ≤ n) (i : Fin m) : Fin n :=
@@ -65,7 +63,7 @@ def leftIndex {m n : ℕ} (hm : m ≤ n) (i : Fin m) : Fin n :=
 
 /-- The embedding of the last $n-m$ indices into $\mathrm{Fin}\, n$. -/
 def rightIndex {m n : ℕ} (hm : m ≤ n) (i : Fin (n - m)) : Fin n :=
-  ⟨m + i.1, by omega⟩
+  ⟨m + i.1, Nat.add_lt_of_lt_sub' i.2⟩
 
 /--
 The reduced density matrix obtained by tracing out the last $n-m$ parties.
