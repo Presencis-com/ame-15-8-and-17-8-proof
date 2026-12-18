@@ -7,7 +7,14 @@ Complete, self-contained Lean 4 (`leanprover/lean4:v4.36.0`, Mathlib `v4.36.0`) 
 
 matching the `OpenQuantumProblem35` definitions in `google-deepmind/formal-conjectures` (`FormalConjectures/OpenQuantumProblems/35.lean`) verbatim.
 
-Both states resolve open (`?`) entries in the Huber–Wyderka Table of Absolutely Maximally Entangled States (`https://huberfe.github.io/table.html`), and `AME(17, 8)` surpasses the $N \le 2q = 16$ threshold for the even prime power $q = 8$.
+Both entries appeared open (`?`) in the Huber–Wyderka Table of Absolutely Maximally Entangled States (`https://huberfe.github.io/table.html`) when checked on December 18, 2026, with `AME(17, 8)` surpassing the $N \le 2q = 16$ threshold for the even prime power $q = 8$.
+
+## Prior Art & Attribution
+
+- **`codetables.de` & `mizopl/we-star`:** Markus Grassl's Code Tables (`https://www.codetables.de/`) already record `[[15, 0, 8]]_8` and `[[17, 0, 9]]_8` (the latter updated October 21, 2026 from `@mizopl` / Gajewski's `GF(8)` circulant `[1, 2, 5, 1, 5, 2, 2, 2]` in [`mizopl/we-star`](https://github.com/mizopl/we-star/tree/cc89f072103124a5afe038187ce79ba29e9f921b/solutions/ame-states-open-cells-huber-table)).
+- **Algebraic comparison:** Over $\mathbb{F}_8 = \mathbb{F}_2[x]/(x^3 + x + 1)$, our `AME(17, 8)` chord vector `[1, 2, 6, 1, 6, 2, 2, 2]` shares the same 3-class Cayley partition $(S_1, S_2, S_3)$ with $S_1 = \{\pm 1, \pm 4\}$ and $S_2 = \{\pm 3, \pm 5\}$, using $6 = x^4$ on $S_2$ instead of $5 = x^{-1}$. Under $a \mapsto 5 a^2$, $(1, 2, 6) \mapsto (5, 2, 1)$ swaps $S_1$ and $S_2$, but since $(S_1, S_1, S_3)$ has $34$ triangles while $(S_2, S_2, S_3)$ has $102$, no transformation in $S_{17} \times \mathbb{F}_8^\times \times \mathrm{Gal}(\mathbb{F}_8/\mathbb{F}_2)$ maps one circulant adjacency matrix to the other.
+- **Formalization contribution:** This repository provides standalone, zero-`sorry`, zero-`native_decide` Lean 4 kernel proofs of both `OpenQuantumProblem35.ExistsAME 15 8` and `OpenQuantumProblem35.ExistsAME 17 8`.
+- **Composite-dimension context:** Dr. Palash Pandya (`arXiv:2612.00509`, v1 Nov 30, 2026; v2 submitted Dec 18, 2026) independently uses pure `AME(15, 8)` and `AME(17, 8)` from Grassl's Code Tables alongside coherent couplings to push composite thresholds further (`AME(13, d)` for $d \ge 43$, `AME(15, d)` for $d \ge 211$, `AME(17, d)` for $d \ge 1{,}525$).
 
 ## Witnesses
 
