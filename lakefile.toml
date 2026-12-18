@@ -1,0 +1,24 @@
+name = "presencis_ame_15_8_and_17_8"
+version = "0.1.0"
+keywords = ["math", "lean4", "quantum-information", "ame-states"]
+defaultTargets = ["ChallengeAME15And17", "SolutionAME15And17"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PresencisProofs"
+
+[[lean_lib]]
+name = "ChallengeAME15And17"
+roots = ["ChallengeAME15And17"]
+
+[[lean_lib]]
+name = "SolutionAME15And17"
+roots = ["SolutionAME15And17"]

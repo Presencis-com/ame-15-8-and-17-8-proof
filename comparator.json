@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeAME15And17",
+  "solution_module": "SolutionAME15And17",
+  "theorem_names": [
+    "OpenQuantumProblem35.ame_15_8",
+    "OpenQuantumProblem35.ame_17_8"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Machine-Checked Existence Proofs of Pure AME(15, 8) and AME(17, 8) Quantum States (Open Quantum Problem 35)"
+  description: >-
+    Complete, self-contained Lean 4 proofs of OpenQuantumProblem35.ExistsAME 15 8 and
+    OpenQuantumProblem35.ExistsAME 17 8, resolving two open entries in the Huber-Wyderka
+    Table of Absolutely Maximally Entangled (AME) States (with AME(17, 8) surpassing the
+    N <= 2q = 16 bound for the even prime power q = 8). Both witnesses are purely real
+    symmetric circulant graph states over GF(8) = F_2[x]/(x^3 + x + 1), verified across
+    all C(15, 7) = 6,435 and C(17, 8) = 24,310 bipartitions via cyclic orbit coverage
+    (429 and 1,430 canonical orbits with explicit GF(8) left-inverse matrices) using zero
+    sorry, zero native_decide, and strictly standard Lean 4 axioms.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["quant-ph", "math.CO"]
+  msc2020: ["81P45", "94B05", "05B15"]
+
+sources:
+  - title: "Open Quantum Problem 35: Existence of absolutely maximally entangled pure states"
+    authors:
+      - "Felix Huber"
+      - "Nikolai Wyderka"
+    id: "https://huberfe.github.io/table.html"
+    type: paper
+    location: "Open entries AME(15, 8) and AME(17, 8)"
+    relationship: other
+    note: >-
+      Formal statement definitions match FormalConjectures/OpenQuantumProblems/35.lean
+      (google-deepmind/formal-conjectures issue #3452) verbatim.
+    author_endorsement: "not-contacted"
+  - title: "Explicit Pure AME(15, 8) and AME(17, 8) States Over GF(8) and Transportation-Polytope Rank Reduction for Composite AME Thresholds"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original discovery and machine-checked Lean 4 proof produced at Presencis Ltd
+      (https://presencis.dev/proofs/oqp-35-ame-15-8-and-17-8/), using zero sorry,
+      zero native_decide, and strictly the three standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Complete Lean 4 proofs of `OpenQuantumProblem35.ame_15_8 : ExistsAME 15 8` and
+    `OpenQuantumProblem35.ame_17_8 : ExistsAME 17 8`, matching the `OpenQuantumProblem35`
+    definitions in `FormalConjectures/OpenQuantumProblems/35.lean` verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "OpenQuantumProblem35.ame_15_8"
+      file: "SolutionAME15And17.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem35.ame_17_8"
+      file: "SolutionAME15And17.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted formalization"]
+      tool_setup: >-
+        AI-assisted mathematical discovery and Lean 4 formalization directed, reviewed,
+        and verified by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with
+        Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with witness search and Lean 4 formalization under human direction
+    by Scott Brown (Presencis Ltd), with full Lean 4 kernel verification (zero native_decide).
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; fully kernel-verified in Lean 4.36.0 against
+    standard axioms only with zero sorry and zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, Felix Huber, Nikolai Wyderka, and Google DeepMind Formal Conjectures."
