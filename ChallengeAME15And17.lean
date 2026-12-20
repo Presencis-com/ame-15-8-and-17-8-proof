@@ -97,12 +97,14 @@ def IsAME {n d : ℕ} (ψ : StateVector n d) : Prop :=
 def ExistsAME (n d : ℕ) : Prop :=
   ∃ ψ : StateVector n d, IsAME (n := n) (d := d) ψ
 
-/-- Open case from the Huber--Wyderka AME table: an $\mathrm{AME}(15, 8)$ state exists. -/
+/-- Case listed as open in the Huber--Wyderka AME table (2026-12-18; prior existence recorded on
+codetables.de as `[[15, 0, 8]]_8`): an $\mathrm{AME}(15, 8)$ state exists. -/
 theorem ame_15_8 : ExistsAME 15 8 := by
   sorry
 
-/-- Open case from the Huber--Wyderka AME table (surpassing $N \le 2q$ for $q = 8$):
-an $\mathrm{AME}(17, 8)$ state exists. -/
+/-- Case listed as open in the Huber--Wyderka AME table (2026-12-18; prior existence recorded on
+codetables.de as `[[17, 0, 9]]_8`, realized here beyond linear MDS length $n \le q + 1 = 9$ via a
+non-MDS circulant graph state over $\mathbb{F}_8$): an $\mathrm{AME}(17, 8)$ state exists. -/
 theorem ame_17_8 : ExistsAME 17 8 := by
   sorry
 

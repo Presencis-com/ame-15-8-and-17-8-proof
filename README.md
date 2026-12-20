@@ -7,7 +7,7 @@ Complete, self-contained Lean 4 (`leanprover/lean4:v4.36.0`, Mathlib `v4.36.0`) 
 
 matching the `OpenQuantumProblem35` definitions in `google-deepmind/formal-conjectures` (`FormalConjectures/OpenQuantumProblems/35.lean`) verbatim.
 
-Both entries appeared open (`?`) in the Huber–Wyderka Table of Absolutely Maximally Entangled States (`https://huberfe.github.io/table.html`) when checked on December 18, 2026, with `AME(17, 8)` surpassing the $N \le 2q = 16$ threshold for the even prime power $q = 8$.
+Both entries appeared open (`?`) in the Huber–Wyderka Table of Absolutely Maximally Entangled States (`https://huberfe.github.io/table.html`) when checked on December 18, 2026, though pure quantum codes `[[15, 0, 8]]_8` and `[[17, 0, 9]]_8` were already recorded in Markus Grassl's Code Tables (`codetables.de`, see Prior Art below). Standard linear Reed–Solomon / MDS code constructions over $\mathbb{F}_q$ yield quantum MDS (`AME(n, q)`) states only up to length $n \le q + 1$ ($= 9$ for $q = 8$), whereas general quantum Singleton and shadow upper bounds (Huber & Grassl, *Quantum* 4 (2020), 284) allow lengths up to $O(q^2)$; both witnesses here are non-MDS symmetric circulant graph states over $\mathbb{F}_8$.
 
 ## Prior Art & Attribution
 
